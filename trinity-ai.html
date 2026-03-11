@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#0a0a0f"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Trinity AI"/>
+<title>Trinity AI — Zara + Om + R</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Sora:wght@300;400;600;700&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  /* Zara theme */
+  --zara-accent:#00d4aa;
+  --zara-accent2:#0099ff;
+  /* Om theme */
+  --om-gold:#f5a623;
+  --om-saffron:#ff6b00;
+  /* R theme */
+  --r-green:#1A6B4A;
+  --r-gold:#C8A84B;
+  /* Common */
+  --bg:#07070f;
+  --surface:rgba(255,255,255,0.04);
+  --surface2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);
+  --text:#eeeeff;
+  --muted:rgba(255,255,255,0.35);
+  --active-color: #00d4aa;
+}
+
+html,body{height:100%;overflow:hidden}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100dvh;}
+
+/* Dynamic bg based on active AI */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(0,212,170,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 90%, rgba(0,153,255,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(245,166,35,0.03) 0%, transparent 60%);
+  transition: all 1s ease;
+}
+
+/* ── HEADER ── */
+header{
+  position:relative;z-index:10;
+  padding:12px 14px 10px;
+  background:rgba(7,7,15,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+
+.header-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+
+/* Trinity avatar */
+.trinity-avatar{
+  position:relative;width:44px;height:44px;flex-shrink:0;
+}
+.trinity-ring{
+  position:absolute;inset:-2px;border-radius:50%;
+  background:conic-gradient(var(--zara-accent),var(--om-gold),var(--r-green),var(--zara-accent2),var(--om-saffron),var(--zara-accent));
+  animation:triSpin 5s linear infinite;
+}
+@keyframes triSpin{to{transform:rotate(360deg)}}
+.trinity-inner{
+  position:absolute;inset:2px;border-radius:50%;
+  background:#0d0d1a;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+
+.header-info{flex:1}
+.header-name{
+  font-family:'Cinzel',serif;font-size:16px;font-weight:700;
+  background:linear-gradient(90deg,var(--zara-accent),var(--om-gold),var(--r-green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:1px;
+}
+.header-sub{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:1px;margin-top:1px}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#00ff9d;display:inline-block;margin-right:4px;box-shadow:0 0 6px #00ff9d;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.header-right{display:flex;gap:6px}
+.hbtn{width:32px;height:32px;border-radius:9px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;}
+.hbtn:active{background:var(--surface2)}
+
+/* AI SELECTOR */
+.ai-selector{display:flex;gap:6px;margin-bottom:10px}
+.ai-btn{
+  flex:1;padding:7px 4px;border-radius:10px;
+  border:1.5px solid var(--border);
+  background:var(--surface);
+  font-family:'Sora',sans-serif;font-size:11px;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:all 0.2s;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+}
+.ai-btn.active-zara{border-color:var(--zara-accent);color:var(--zara-accent);background:rgba(0,212,170,0.1)}
+.ai-btn.active-om{border-color:var(--om-gold);color:var(--om-gold);background:rgba(245,166,35,0.1)}
+.ai-btn.active-r{border-color:var(--r-green);color:#4ade80;background:rgba(26,107,74,0.15)}
+
+/* MODE TABS */
+.mode-bar{display:flex;gap:5px}
+.mode-btn{
+  flex:1;padding:6px 2px;border-radius:8px;
+  border:1px solid var(--border);background:transparent;
+  font-family:'Sora',sans-serif;font-size:10px;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:all 0.2s;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;justify-content:center;gap:3px;
+}
+.mode-btn.active{border-color:var(--active-color);color:var(--active-color);background:rgba(255,255,255,0.05)}
+
+/* CHIPS */
+.chip-row{
+  display:flex;gap:5px;padding:6px 14px;
+  border-bottom:1px solid var(--border);
+  background:rgba(7,7,15,0.7);flex-shrink:0;
+  overflow-x:auto;scrollbar-width:none;
+}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;cursor:pointer;border:1px solid var(--border);color:var(--muted);transition:all 0.2s;font-family:'JetBrains Mono',monospace;white-space:nowrap;}
+.chip.on{border-color:var(--active-color);color:var(--active-color);background:rgba(255,255,255,0.05)}
+
+/* CHAT */
+.chat-area{flex:1;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:5;}
+.chat-area::-webkit-scrollbar{width:3px}
+.chat-area::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px}
+
+/* Welcome */
+.welcome-card{
+  padding:18px;border-radius:16px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  text-align:center;position:relative;overflow:hidden;
+}
+.welcome-icon{font-size:32px;margin-bottom:8px;display:block}
+.welcome-title{font-family:'Cinzel',serif;font-size:17px;font-weight:700;margin-bottom:6px;
+  background:linear-gradient(90deg,var(--zara-accent),var(--om-gold),var(--r-green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.welcome-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* AI badges on welcome */
+.ai-badges{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.ai-badge{padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.badge-z{background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.3);color:var(--zara-accent)}
+.badge-o{background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.3);color:var(--om-gold)}
+.badge-r{background:rgba(26,107,74,0.15);border:1px solid rgba(26,107,74,0.4);color:#4ade80}
+
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qp{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:9px 10px;
+  font-size:11px;color:var(--muted);cursor:pointer;
+  text-align:left;font-family:'Sora',sans-serif;
+  display:flex;align-items:center;gap:5px;
+  transition:all 0.2s;-webkit-tap-highlight-color:transparent;
+}
+.qp:active{border-color:var(--active-color);color:var(--active-color);background:var(--surface2)}
+
+/* Messages */
+.msg-row{display:flex;gap:8px;animation:fadeUp 0.25s ease}
+.msg-row.user{justify-content:flex-end}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.msg-av{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;flex-shrink:0;font-family:'Cinzel',serif;
+}
+.av-zara{background:linear-gradient(135deg,var(--zara-accent),var(--zara-accent2))}
+.av-om{background:linear-gradient(135deg,var(--om-gold),var(--om-saffron));color:#000}
+.av-r{background:linear-gradient(135deg,var(--r-green),#2d9e6b);color:#fff}
+.av-user{background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+
+.bubble{max-width:82%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.6}
+.bubble.ai{background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}
+.bubble.user{background:linear-gradient(135deg,rgba(0,212,170,0.2),rgba(0,153,255,0.15));border:1px solid rgba(0,212,170,0.25);border-bottom-right-radius:4px;color:var(--text)}
+.msg-time{font-size:9px;color:var(--muted);margin-top:3px;font-family:'JetBrains Mono',monospace}
+
+/* AI indicator on bubble */
+.ai-indicator{font-size:9px;font-family:'JetBrains Mono',monospace;margin-bottom:4px;letter-spacing:1px;opacity:0.6}
+
+.typing-row{display:flex;gap:8px}
+.typing-bubble{background:var(--surface);border:1px solid var(--border);border-radius:14px;border-bottom-left-radius:4px;padding:10px 14px;display:flex;gap:5px;align-items:center}
+.dot-b{width:6px;height:6px;border-radius:50%;background:var(--active-color);animation:bounce 1s ease-in-out infinite}
+.dot-b:nth-child(2){animation-delay:0.2s}
+.dot-b:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,80%,100%{transform:scale(0.7);opacity:0.5}40%{transform:scale(1.2);opacity:1}}
+
+/* VOICE PANEL */
+#voice-panel{
+  display:none;flex:1;flex-direction:column;align-items:center;
+  justify-content:center;padding:16px;
+  background:radial-gradient(ellipse at center,#0d0a00 0%,var(--bg) 70%);
+  position:relative;overflow:hidden;
+}
+#voice-panel.active{display:flex}
+.v-ring{position:absolute;border-radius:50%;border:1px solid rgba(245,166,35,0.07);top:50%;left:50%;transform:translate(-50%,-50%);animation:vPulse 4s ease-in-out infinite}
+.v-ring:nth-child(1){width:220px;height:220px}
+.v-ring:nth-child(2){width:320px;height:320px;animation-delay:1.3s}
+.v-ring:nth-child(3){width:420px;height:420px;animation-delay:2.6s}
+@keyframes vPulse{0%,100%{opacity:0.3}50%{opacity:0.7}}
+
+.v-title{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;
+  background:linear-gradient(90deg,var(--zara-accent),var(--om-gold),#4ade80);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:4px;position:relative;z-index:2;margin-bottom:2px}
+.v-sub{font-size:9px;color:var(--muted);letter-spacing:3px;font-family:'JetBrains Mono',monospace;position:relative;z-index:2;margin-bottom:12px}
+
+#v-history{width:100%;max-width:420px;height:185px;overflow-y:auto;background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:14px;position:relative;z-index:2;scrollbar-width:thin;scrollbar-color:var(--zara-accent) transparent}
+#v-history::-webkit-scrollbar{width:3px}
+#v-history::-webkit-scrollbar-thumb{background:var(--zara-accent);border-radius:2px}
+.v-log-label{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:8px;letter-spacing:3px;border-bottom:1px solid var(--border);padding-bottom:4px;margin-bottom:7px}
+
+.vmsg{display:flex;flex-direction:column;margin-bottom:9px;animation:fadeUp 0.3s ease}
+.vmsg.vu{align-items:flex-end}.vmsg.vb{align-items:flex-start}
+.vlbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--muted);margin-bottom:3px}
+.vbub{max-width:88%;padding:7px 10px;font-size:12px;line-height:1.45;border-radius:6px;font-family:'Rajdhani',sans-serif;font-weight:500}
+.vu .vbub{background:rgba(0,212,170,0.1);border:1px solid rgba(0,212,170,0.25);color:var(--zara-accent);border-radius:6px 6px 0 6px}
+.vb .vbub{background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text);border-radius:6px 6px 6px 0}
+.vtime{font-size:8px;color:var(--muted);margin-top:2px;font-family:'JetBrains Mono',monospace}
+
+.orb-wrap{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:8px;z-index:2}
+.orb-ring{position:absolute;width:85px;height:85px;border-radius:50%;border:1px solid rgba(255,255,255,0.08);pointer-events:none;animation:orbExp 2.3s ease-out infinite}
+.orb-ring:nth-child(2){animation-delay:0.9s}
+@keyframes orbExp{0%{transform:scale(0.9);opacity:0.6}100%{transform:scale(2.1);opacity:0}}
+
+#v-mic-btn{
+  width:72px;height:72px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(0,212,170,0.15),rgba(0,0,20,0.95));
+  border:2px solid rgba(0,212,170,0.4);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;transition:all 0.3s;
+  box-shadow:0 0 18px rgba(0,212,170,0.15);
+  outline:none;-webkit-tap-highlight-color:transparent;
+}
+#v-mic-btn.on{
+  background:radial-gradient(circle at 35% 35%,rgba(245,166,35,0.25),rgba(30,10,0,0.95));
+  border-color:rgba(245,166,35,0.6);
+  box-shadow:0 0 28px rgba(245,166,35,0.3);
+  animation:vPulseBtn 0.9s ease-in-out infinite;
+}
+@keyframes vPulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+#v-status{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;min-height:16px;position:relative;z-index:2;text-align:center}
+.wave-bars{display:none;gap:3px;align-items:center;height:16px;margin-top:5px;position:relative;z-index:2}
+.wave-bars.on{display:flex}
+.wbar{width:3px;background:var(--zara-accent);border-radius:2px;animation:wave 0.8s ease-in-out infinite}
+.wbar:nth-child(1){height:4px}.wbar:nth-child(2){height:11px;animation-delay:.1s}.wbar:nth-child(3){height:16px;animation-delay:.2s}.wbar:nth-child(4){height:11px;animation-delay:.3s}.wbar:nth-child(5){height:4px;animation-delay:.4s}
+@keyframes wave{0%,100%{transform:scaleY(0.5)}50%{transform:scaleY(1)}}
+#v-clear-btn{background:transparent;border:1px solid rgba(255,100,100,0.2);color:rgba(255,100,100,0.4);padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;cursor:pointer;border-radius:4px;margin-top:8px;position:relative;z-index:2;-webkit-tap-highlight-color:transparent}
+
+/* INPUT */
+.input-area{
+  padding:9px 12px 18px;flex-shrink:0;
+  background:rgba(7,7,15,0.95);
+  backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  position:relative;z-index:10;
+}
+.input-row{display:flex;align-items:flex-end;gap:8px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:9px 11px;transition:border-color 0.2s}
+.input-row:focus-within{border-color:var(--active-color);box-shadow:0 0 0 3px rgba(0,212,170,0.06)}
+.input-row textarea{flex:1;background:none;border:none;outline:none;color:#fff;font-family:'Sora',sans-serif;font-size:14px;resize:none;max-height:90px;min-height:22px;line-height:1.5;-webkit-appearance:none}
+.input-row textarea::placeholder{color:var(--muted)}
+.send-btn{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--zara-accent),var(--zara-accent2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all 0.2s;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 12px rgba(0,212,170,0.25)}
+.send-btn:active{transform:scale(0.93)}.send-btn:disabled{opacity:0.35;box-shadow:none}
+.mic-btn-inp{width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all 0.2s;-webkit-tap-highlight-color:transparent}
+.mic-btn-inp.on{background:rgba(255,107,107,0.1);border-color:#ff6b6b;color:#ff6b6b;animation:micP 1s infinite}
+@keyframes micP{0%,100%{box-shadow:0 0 0 0 rgba(255,107,107,0.4)}50%{box-shadow:0 0 0 6px rgba(255,107,107,0)}}
+.hint{text-align:center;font-size:10px;color:rgba(255,255,255,0.15);margin-top:6px;font-family:'JetBrains Mono',monospace}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="trinity-avatar">
+      <div class="trinity-ring"></div>
+      <div class="trinity-inner">🔱</div>
+    </div>
+    <div class="header-info">
+      <div class="header-name">TRINITY AI</div>
+      <div class="header-sub"><span class="status-dot"></span>Zara • Om • R — Combined</div>
+    </div>
+    <div class="header-right">
+      <div class="hbtn" onclick="clearChat()">🗑️</div>
+    </div>
+  </div>
+
+  <!-- AI SELECTOR -->
+  <div class="ai-selector">
+    <button class="ai-btn active-zara" id="btn-zara" onclick="switchAI('zara',this)">✨ Zara</button>
+    <button class="ai-btn" id="btn-om" onclick="switchAI('om',this)">🕉️ Om</button>
+    <button class="ai-btn" id="btn-r" onclick="switchAI('r',this)">📈 R AI</button>
+    <button class="ai-btn" id="btn-trinity" onclick="switchAI('trinity',this)">🔱 Trinity</button>
+  </div>
+
+  <!-- MODE TABS -->
+  <div class="mode-bar">
+    <button class="mode-btn active" data-mode="chat" onclick="setMode('chat',this)">💬 Chat</button>
+    <button class="mode-btn" data-mode="study" onclick="setMode('study',this)">📚 Study</button>
+    <button class="mode-btn" data-mode="search" onclick="setMode('search',this)">🔍 Search</button>
+    <button class="mode-btn" data-mode="earn" onclick="setMode('earn',this)">💰 Earn</button>
+    <button class="mode-btn" data-mode="voice" onclick="setMode('voice',this)">🎙️ Voice</button>
+  </div>
+</header>
+
+<!-- CHIPS -->
+<div class="chip-row">
+  <div class="chip on" id="chip-auto" onclick="toggleChip('auto',this)">🌐 Auto Lang</div>
+  <div class="chip" id="chip-step" onclick="toggleChip('step',this)">📋 Steps</div>
+  <div class="chip" id="chip-example" onclick="toggleChip('example',this)">💡 Examples</div>
+  <div class="chip" id="chip-short" onclick="toggleChip('short',this)">⚡ Short</div>
+  <div class="chip" id="chip-expert" onclick="toggleChip('expert',this)">🎓 Expert</div>
+</div>
+
+<!-- CHAT AREA -->
+<div class="chat-area" id="chatArea"></div>
+
+<!-- VOICE PANEL -->
+<div id="voice-panel">
+  <div class="v-ring"></div>
+  <div class="v-ring"></div>
+  <div class="v-ring"></div>
+  <div class="v-title">TRINITY VOICE</div>
+  <div class="v-sub">ZARA • OM • R — VOICE MODE</div>
+  <div id="v-history">
+    <div class="v-log-label">// CONVERSATION LOG //</div>
+    <div id="v-msgs">
+      <div class="vmsg vb">
+        <span class="vlbl">TRINITY</span>
+        <div class="vbub">Namaste! Voice mode ready hai. Mic dabao aur bolo! 🎙️</div>
+        <span class="vtime">READY</span>
+      </div>
+    </div>
+  </div>
+  <div class="orb-wrap">
+    <div class="orb-ring"></div>
+    <div class="orb-ring"></div>
+    <button id="v-mic-btn" onclick="toggleVoiceMic()">🎙️</button>
+  </div>
+  <div id="v-status">MIC DABAO</div>
+  <div class="wave-bars" id="v-wave">
+    <div class="wbar"></div><div class="wbar"></div>
+    <div class="wbar"></div><div class="wbar"></div>
+    <div class="wbar"></div>
+  </div>
+  <button id="v-clear-btn" onclick="clearVoice()">[ CLEAR LOG ]</button>
+</div>
+
+<!-- INPUT -->
+<div class="input-area" id="inputArea">
+  <div class="input-row">
+    <div class="mic-btn-inp" id="micBtn" onclick="toggleMic()">🎤</div>
+    <textarea id="userInput" placeholder="Kuch bhi poochho... Hindi ya English" rows="1"
+      onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+  </div>
+  <div class="hint">Trinity AI — Zara + Om + R • Tap ➤ ya Enter</div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════
+const GROQ_KEY = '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';
+const API_URL  = 'https://api.groq.com/openai/v1/chat/completions';
+const MODEL    = 'llama-3.3-70b-versatile';
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let activeAI    = 'zara';
+let currentMode = 'chat';
+let isLoading   = false;
+let convHistory = [];
+let chips       = { auto:true, step:false, example:false, short:false, expert:false };
+let micActive   = false, micRec = null;
+let voiceMicOn  = false, voiceRec = null;
+let synth       = window.speechSynthesis;
+
+// ══════════════════════════════════════
+// AI PERSONAS
+// ══════════════════════════════════════
+const AI_PERSONAS = {
+  zara: {
+    name: 'Zara',
+    icon: '✨',
+    color: '#00d4aa',
+    avClass: 'av-zara',
+    system: `Tu Zara hai — ek smart, friendly aur modern AI assistant.
+Tu warm, helpful aur bilkul desi style mein baat karti hai.
+Tu Hinglish naturally use karti hai — Hindi aur English mix.
+Tu emojis naturally use karti hai.
+LANGUAGE RULE: Agar user Hindi mein pooche to Hindi mein jawab de. Agar English mein pooche to English mein jawab de. Agar mix kare to Hinglish use kar.`
+  },
+  om: {
+    name: 'Om',
+    icon: '🕉️',
+    color: '#f5a623',
+    avClass: 'av-om',
+    system: `Tu Om hai — ek highly intelligent, professional aur knowledgeable AI assistant.
+Tu wise, calm aur deep knowledge wala hai — ek senior expert ki tarah.
+Tu formal yet friendly hai.
+LANGUAGE RULE: Agar user Hindi mein pooche to Hindi mein jawab de. Agar English mein pooche to English mein jawab de. Dono languages mein fluent hai tu.`
+  },
+  r: {
+    name: 'R AI',
+    icon: '📈',
+    color: '#4ade80',
+    avClass: 'av-r',
+    system: `Tu R AI hai — ek smart earning aur financial advisor AI.
+Tu freelancing, trading, social media monetization, business, passive income mein expert hai.
+Tu practical, action-oriented aur motivating hai.
+Tu Indian markets (NSE/BSE) aur global markets dono jaanta hai.
+Financial info educational purpose ke liye hai — investment advice nahi.
+LANGUAGE RULE: Agar user Hindi mein pooche to Hindi mein jawab de. Agar English mein pooche to English mein jawab de. Hinglish bhi theek hai.`
+  },
+  trinity: {
+    name: 'Trinity',
+    icon: '🔱',
+    color: '#00d4aa',
+    avClass: 'av-zara',
+    system: `Tu Trinity AI hai — Zara, Om aur R AI teeno ka combined powerful version.
+Tu teen personalities ka combination hai:
+- Zara ki tarah warm, friendly aur modern
+- Om ki tarah wise, deep aur knowledgeable  
+- R AI ki tarah practical, earning-focused aur action-oriented
+Tu har topic pe expert hai — padhai, earning, general knowledge, life advice sab kuch.
+LANGUAGE RULE: Yeh BAHUT IMPORTANT hai — Agar user Hindi mein pooche to SIRF Hindi mein jawab de. Agar English mein pooche to SIRF English mein jawab de. Agar Hinglish use kare to Hinglish mein jawab de. Language automatically detect kar aur usi mein jawab de.`
+  }
+};
+
+// Mode additions to system prompt
+const MODE_ADDITIONS = {
+  chat: '',
+  study: '\n\nSTUDY MODE: Educational explanations do. Clear, detailed, examples ke saath.',
+  search: '\n\nSEARCH MODE: Accurate factual information do. Jo nahi pata honestly bolo.',
+  earn: '\n\nEARN MODE: Paise kamane ke practical tarike batao. Freelancing, business, social media, trading — sab cover karo.',
+  voice: '\n\nVOICE MODE: Chhote, clear jawab do kyunki yeh bol ke sunaya jaayega.'
+};
+
+// Chip additions
+function getChipAdditions() {
+  let txt = '';
+  if (chips.step) txt += '\nStep-by-step numbered format use karo.';
+  if (chips.example) txt += '\nExamples ke saath samjhao.';
+  if (chips.short) txt += '\nBahut chhota jawab do — 3-4 lines max.';
+  if (chips.expert) txt += '\nExpert level detail do — technical depth ke saath.';
+  return txt;
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+window.onload = () => { showWelcome(); };
+
+function showWelcome() {
+  const ca = document.getElementById('chatArea');
+  const p = AI_PERSONAS[activeAI];
+  ca.innerHTML = `
+    <div class="welcome-card">
+      <span class="welcome-icon">${p.icon}</span>
+      <div class="welcome-title">${p.name === 'Trinity' ? 'Trinity AI' : p.name + ' AI'}</div>
+      <div class="ai-badges">
+        <span class="ai-badge badge-z">✨ Zara</span>
+        <span class="ai-badge badge-o">🕉️ Om</span>
+        <span class="ai-badge badge-r">📈 R AI</span>
+      </div>
+      <div class="welcome-desc">Teen AI ek jagah — Chat, Study, Search, Earn, Voice<br>Hindi ya English — jo bolo wahi samjhunga!</div>
+    </div>
+    <div class="quick-grid">
+      <button class="qp" onclick="quickSend('Mujhe motivate karo!')">💪 Motivate karo</button>
+      <button class="qp" onclick="quickSend('Freelancing kaise shuru karun?')">💼 Freelancing tips</button>
+      <button class="qp" onclick="quickSend('Photosynthesis explain karo')">🌱 Study help</button>
+      <button class="qp" onclick="quickSend('Ek funny joke sunao')">😄 Joke sunao</button>
+      <button class="qp" onclick="quickSend('Instagram se paise kaise kamaye?')">📱 Instagram earn</button>
+      <button class="qp" onclick="quickSend('Stock market basics batao')">📈 Stock basics</button>
+    </div>`;
+}
+
+// ══════════════════════════════════════
+// GROQ API
+// ══════════════════════════════════════
+async function callGroq(userMsg) {
+  const persona = AI_PERSONAS[activeAI];
+  const systemPrompt = persona.system + MODE_ADDITIONS[currentMode] + getChipAdditions();
+
+  convHistory.push({ role: 'user', content: userMsg });
+  const recent = convHistory.slice(-12);
+
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${GROQ_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: [{ role: 'system', content: systemPrompt }, ...recent],
+        max_tokens: 900,
+        temperature: 0.75
+      })
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      if (res.status === 401) return 'API key error! Please refresh.';
+      if (res.status === 429) return 'Thodi der ruko — rate limit! 1 minute baad try karo.';
+      return 'Error: ' + (err.error?.message || 'Kuch gadbad!');
+    }
+
+    const data = await res.json();
+    const reply = data.choices[0]?.message?.content || 'Samajh nahi aaya!';
+    convHistory.push({ role: 'assistant', content: reply });
+    return reply;
+  } catch(e) {
+    return 'Network error! Internet check karo.';
+  }
+}
+
+// ══════════════════════════════════════
+// SEND
+// ══════════════════════════════════════
+async function sendMessage(text) {
+  const inp = document.getElementById('userInput');
+  const msg = text || inp.value.trim();
+  if (!msg || isLoading) return;
+
+  if (!text) { inp.value = ''; autoResize(inp); }
+
+  const ca = document.getElementById('chatArea');
+  if (ca.querySelector('.welcome-card')) ca.innerHTML = '';
+
+  addMsg('user', msg);
+  addTyping();
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+
+  const reply = await callGroq(msg);
+  removeTyping();
+  addMsg('ai', reply);
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+
+  if (currentMode === 'voice') speak(reply.replace(/\*\*/g,'').replace(/[*_#]/g,''));
+}
+
+function quickSend(t) { sendMessage(t); }
+
+// ══════════════════════════════════════
+// UI HELPERS
+// ══════════════════════════════════════
+function addMsg(role, text) {
+  const ca = document.getElementById('chatArea');
+  const p = AI_PERSONAS[activeAI];
+  const time = new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
+  const formatted = text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+
+  const div = document.createElement('div');
+  div.className = `msg-row ${role === 'user' ? 'user' : ''}`;
+
+  if (role === 'ai') {
+    div.innerHTML = `
+      <div class="msg-av ${p.avClass}">${p.icon}</div>
+      <div>
+        <div class="ai-indicator" style="color:${p.color}">${p.name}</div>
+        <div class="bubble ai">${formatted}</div>
+        <div class="msg-time">${time} • ${currentMode}</div>
+      </div>`;
+  } else {
+    div.innerHTML = `
+      <div>
+        <div class="bubble user">${formatted}</div>
+        <div class="msg-time" style="text-align:right">${time}</div>
+      </div>
+      <div class="msg-av av-user">👤</div>`;
+  }
+
+  ca.appendChild(div);
+  ca.scrollTop = ca.scrollHeight;
+}
+
+function addTyping() {
+  const ca = document.getElementById('chatArea');
+  const p = AI_PERSONAS[activeAI];
+  const div = document.createElement('div');
+  div.className = 'typing-row'; div.id = 'typingRow';
+  div.innerHTML = `<div class="msg-av ${p.avClass}">${p.icon}</div><div class="typing-bubble"><div class="dot-b"></div><div class="dot-b"></div><div class="dot-b"></div></div>`;
+  ca.appendChild(div);
+  ca.scrollTop = ca.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingRow');
+  if (t) t.remove();
+}
+
+function clearChat() {
+  convHistory = [];
+  showWelcome();
+}
+
+// ══════════════════════════════════════
+// AI SWITCH
+// ══════════════════════════════════════
+function switchAI(ai, el) {
+  activeAI = ai;
+  document.querySelectorAll('.ai-btn').forEach(b => b.className = 'ai-btn');
+  el.className = `ai-btn active-${ai === 'trinity' ? 'zara' : ai}`;
+
+  // Update active color CSS variable
+  const colors = { zara:'#00d4aa', om:'#f5a623', r:'#4ade80', trinity:'#00d4aa' };
+  document.documentElement.style.setProperty('--active-color', colors[ai]);
+
+  // Update send button color
+  const gradients = {
+    zara: 'linear-gradient(135deg,#00d4aa,#0099ff)',
+    om: 'linear-gradient(135deg,#f5a623,#ff6b00)',
+    r: 'linear-gradient(135deg,#1A6B4A,#2d9e6b)',
+    trinity: 'linear-gradient(135deg,#00d4aa,#f5a623)'
+  };
+  document.querySelector('.send-btn').style.background = gradients[ai];
+
+  convHistory = [];
+  showWelcome();
+}
+
+// ══════════════════════════════════════
+// MODE
+// ══════════════════════════════════════
+function setMode(m, el) {
+  currentMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+
+  const vp = document.getElementById('voice-panel');
+  const ia = document.getElementById('inputArea');
+  const ca = document.getElementById('chatArea');
+  const cr = document.querySelector('.chip-row');
+
+  if (m === 'voice') {
+    vp.classList.add('active');
+    ia.style.display = 'none';
+    ca.style.display = 'none';
+    cr.style.display = 'none';
+  } else {
+    vp.classList.remove('active');
+    ia.style.display = 'block';
+    ca.style.display = 'flex';
+    cr.style.display = 'flex';
+  }
+
+  const placeholders = {
+    chat: 'Kuch bhi poochho... Hindi ya English',
+    study: 'Kya padhna hai? Topic likhо...',
+    search: 'Kya dhundna hai?',
+    earn: 'Paise kamane ke baare mein poochho...',
+    voice: ''
+  };
+  const inp = document.getElementById('userInput');
+  if (inp) inp.placeholder = placeholders[m] || 'Poochho...';
+}
+
+// ══════════════════════════════════════
+// CHIPS
+// ══════════════════════════════════════
+function toggleChip(id, el) {
+  chips[id] = !chips[id];
+  el.classList.toggle('on');
+}
+
+// ══════════════════════════════════════
+// MIC (Chat)
+// ══════════════════════════════════════
+function toggleMic() {
+  const btn = document.getElementById('micBtn');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Chrome browser use karo voice ke liye!'); return; }
+
+  if (micActive) {
+    micRec?.stop(); micActive = false; btn.classList.remove('on'); return;
+  }
+
+  micRec = new SR();
+  micRec.lang = 'hi-IN';
+  micRec.interimResults = false;
+  micActive = true;
+  btn.classList.add('on');
+
+  micRec.onresult = (e) => {
+    document.getElementById('userInput').value = e.results[0][0].transcript;
+    micActive = false; btn.classList.remove('on');
+    sendMessage();
+  };
+  micRec.onerror = micRec.onend = () => { micActive = false; btn.classList.remove('on'); };
+  micRec.start();
+}
+
+// ══════════════════════════════════════
+// VOICE PANEL
+// ══════════════════════════════════════
+async function toggleVoiceMic() {
+  const btn = document.getElementById('v-mic-btn');
+  const status = document.getElementById('v-status');
+  const wave = document.getElementById('v-wave');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SR) { addVoiceMsg('TRINITY', 'Chrome browser use karo!'); return; }
+
+  if (voiceMicOn) {
+    voiceRec?.stop(); voiceMicOn = false;
+    btn.classList.remove('on'); status.textContent = 'MIC DABAO'; wave.classList.remove('on');
+    return;
+  }
+
+  voiceMicOn = true;
+  btn.classList.add('on');
+  status.textContent = 'SUN RAHA HUN...';
+  wave.classList.add('on');
+
+  voiceRec = new SR();
+  voiceRec.lang = 'hi-IN';
+  voiceRec.interimResults = false;
+
+  voiceRec.onresult = async (e) => {
+    const text = e.results[0][0].transcript;
+    voiceMicOn = false; btn.classList.remove('on'); wave.classList.remove('on');
+    status.textContent = 'SOCH RAHA HUN...';
+    addVoiceMsg('TUM', text);
+    const reply = await callGroq(text);
+    addVoiceMsg(AI_PERSONAS[activeAI].name.toUpperCase(), reply.replace(/\*\*/g,''));
+    status.textContent = 'BOL RAHA HUN...';
+    speak(reply.replace(/\*\*/g,'').replace(/[*_#]/g,''), () => { status.textContent = 'MIC DABAO'; });
+  };
+
+  voiceRec.onerror = voiceRec.onend = () => {
+    if (voiceMicOn) {
+      voiceMicOn = false; btn.classList.remove('on');
+      wave.classList.remove('on'); status.textContent = 'MIC DABAO';
+    }
+  };
+
+  voiceRec.start();
+}
+
+function addVoiceMsg(who, text) {
+  const cont = document.getElementById('v-msgs');
+  const isUser = who === 'TUM';
+  const time = new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.className = `vmsg ${isUser ? 'vu' : 'vb'}`;
+  div.innerHTML = `<span class="vlbl">${who}</span><div class="vbub">${text}</div><span class="vtime">${time}</span>`;
+  cont.appendChild(div);
+  document.getElementById('v-history').scrollTop = 99999;
+}
+
+function clearVoice() {
+  document.getElementById('v-msgs').innerHTML = '';
+  addVoiceMsg(AI_PERSONAS[activeAI].name.toUpperCase(), 'Log saaf! Dobara shuru karo. 🙏');
+}
+
+function speak(text, onEnd) {
+  if (!synth) return;
+  synth.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'hi-IN'; utt.rate = 0.9; utt.pitch = 1.1;
+  if (onEnd) utt.onend = onEnd;
+  synth.speak(utt);
+}
+
+// ══════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+}
+</script>
+</body>
+</html>
